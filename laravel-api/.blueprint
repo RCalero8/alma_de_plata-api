@@ -1,0 +1,151 @@
+created:
+    - database/factories/ComunidadAutonomaFactory.php
+    - database/factories/ProvinciaFactory.php
+    - database/factories/CiudadFactory.php
+    - database/factories/DireccionFactory.php
+    - database/factories/UsuarioFactory.php
+    - database/factories/TallasUsuarioFactory.php
+    - database/factories/MetodosPagoFactory.php
+    - database/factories/CategoriaFactory.php
+    - database/factories/ProductoFactory.php
+    - database/factories/ProductoImagenFactory.php
+    - database/factories/ProductoVarianteFactory.php
+    - database/factories/GuiaMedidasFactory.php
+    - database/factories/MetalFactory.php
+    - database/factories/PiedraFactory.php
+    - database/factories/ProductoMetalFactory.php
+    - database/factories/ProductoPiedraFactory.php
+    - database/factories/FavoritoFactory.php
+    - database/factories/PersonalizacionFactory.php
+    - database/factories/CarritoFactory.php
+    - database/factories/CarritoItemFactory.php
+    - database/factories/CuponFactory.php
+    - database/factories/CuponUsuarioFactory.php
+    - database/factories/TiendaFactory.php
+    - database/factories/PedidoFactory.php
+    - database/factories/PedidoItemFactory.php
+    - database/factories/PagoFactory.php
+    - database/factories/EnvioFactory.php
+    - database/factories/ReparacionFactory.php
+    - database/factories/ReparacionFotoFactory.php
+    - database/factories/ConversacionFactory.php
+    - database/factories/MensajeFactory.php
+    - database/factories/NotificacionFactory.php
+    - database/factories/PlantillaAvisoFactory.php
+    - database/factories/ConfiguracionFactory.php
+    - database/factories/AuditoriaFactory.php
+    - database/factories/MovimientoStockFactory.php
+    - database/migrations/2026_11_04_183743_create_comunidad_autonomas_table.php
+    - database/migrations/2026_11_04_183744_create_provincias_table.php
+    - database/migrations/2026_11_04_183745_create_ciudads_table.php
+    - database/migrations/2026_11_04_183746_create_direccions_table.php
+    - database/migrations/2026_11_04_183747_create_usuarios_table.php
+    - database/migrations/2026_11_04_183748_create_tallas_usuarios_table.php
+    - database/migrations/2026_11_04_183749_create_metodos_pagos_table.php
+    - database/migrations/2026_11_04_183750_create_categorias_table.php
+    - database/migrations/2026_11_04_183751_create_productos_table.php
+    - database/migrations/2026_11_04_183752_create_producto_imagens_table.php
+    - database/migrations/2026_11_04_183753_create_producto_variantes_table.php
+    - database/migrations/2026_11_04_183754_create_guia_medidas_table.php
+    - database/migrations/2026_11_04_183755_create_metals_table.php
+    - database/migrations/2026_11_04_183756_create_piedras_table.php
+    - database/migrations/2026_11_04_183757_create_producto_metals_table.php
+    - database/migrations/2026_11_04_183758_create_producto_piedras_table.php
+    - database/migrations/2026_11_04_183759_create_favoritos_table.php
+    - database/migrations/2026_11_04_183800_create_personalizacions_table.php
+    - database/migrations/2026_11_04_183801_create_carritos_table.php
+    - database/migrations/2026_11_04_183802_create_carrito_items_table.php
+    - database/migrations/2026_11_04_183803_create_cupons_table.php
+    - database/migrations/2026_11_04_183804_create_cupon_usuarios_table.php
+    - database/migrations/2026_11_04_183805_create_tiendas_table.php
+    - database/migrations/2026_11_04_183806_create_pedidos_table.php
+    - database/migrations/2026_11_04_183807_create_pedido_items_table.php
+    - database/migrations/2026_11_04_183808_create_pagos_table.php
+    - database/migrations/2026_11_04_183809_create_envios_table.php
+    - database/migrations/2026_11_04_183810_create_reparacions_table.php
+    - database/migrations/2026_11_04_183811_create_reparacion_fotos_table.php
+    - database/migrations/2026_11_04_183812_create_conversacions_table.php
+    - database/migrations/2026_11_04_183813_create_mensajes_table.php
+    - database/migrations/2026_11_04_183814_create_notificacions_table.php
+    - database/migrations/2026_11_04_183815_create_plantilla_avisos_table.php
+    - database/migrations/2026_11_04_183816_create_configuracions_table.php
+    - database/migrations/2026_11_04_183817_create_auditorias_table.php
+    - database/migrations/2026_11_04_183818_create_movimiento_stocks_table.php
+    - database/migrations/2026_11_04_183819_create_producto_usuario_table.php
+    - database/migrations/2026_11_04_183820_create_cupon_usuario_table.php
+    - database/migrations/2026_11_04_183821_create_metal_producto_table.php
+    - database/migrations/2026_11_04_183822_create_piedra_producto_table.php
+    - app/Models/ComunidadAutonoma.php
+    - app/Models/Provincia.php
+    - app/Models/Ciudad.php
+    - app/Models/Direccion.php
+    - app/Models/Usuario.php
+    - app/Models/TallasUsuario.php
+    - app/Models/MetodosPago.php
+    - app/Models/Categoria.php
+    - app/Models/Producto.php
+    - app/Models/ProductoImagen.php
+    - app/Models/ProductoVariante.php
+    - app/Models/GuiaMedidas.php
+    - app/Models/Metal.php
+    - app/Models/Piedra.php
+    - app/Models/ProductoMetal.php
+    - app/Models/ProductoPiedra.php
+    - app/Models/Favorito.php
+    - app/Models/Personalizacion.php
+    - app/Models/Carrito.php
+    - app/Models/CarritoItem.php
+    - app/Models/Cupon.php
+    - app/Models/CuponUsuario.php
+    - app/Models/Tienda.php
+    - app/Models/Pedido.php
+    - app/Models/PedidoItem.php
+    - app/Models/Pago.php
+    - app/Models/Envio.php
+    - app/Models/Reparacion.php
+    - app/Models/ReparacionFoto.php
+    - app/Models/Conversacion.php
+    - app/Models/Mensaje.php
+    - app/Models/Notificacion.php
+    - app/Models/PlantillaAviso.php
+    - app/Models/Configuracion.php
+    - app/Models/Auditoria.php
+    - app/Models/MovimientoStock.php
+models:
+    User: { name: string, email: string, role: "enum:'admin','user','guest' default:'user'", email_verified_at: 'timestamp nullable default:NULL', password: string, remember_token: 'string:100 nullable default:NULL' }
+    ComunidadAutonoma: { nombre: string, relationships: { hasMany: Provincia } }
+    Provincia: { nombre: string, comunidad_autonoma_id: 'id:comunidad_autonoma', relationships: { hasMany: Ciudad } }
+    Ciudad: { nombre: string, provincia_id: 'id:provincia', relationships: { hasMany: Direccion } }
+    Direccion: { ciudad_id: 'id:ciudad', usuario_id: 'id:usuario', etiqueta: string, destinatario: string, calle: string, n_piso: string, cp: 'string:5', tlf: 'string:9', predeterminado: boolean }
+    Usuario: { rol: 'enum:Cliente,Administrador', nombre_completo: string, email: string, password_hash: string, tlf: string, avatar_url: string, proveedor_auth: string, acepta_terminos: boolean, f_registro: timestamp, eliminado_en: 'timestamp nullable', activo: boolean, relationships: { hasMany: 'TallasUsuario, MetodosPago, Direccion, Personalizacion, Carrito, Pedido, Reparacion, Conversacion, Notificacion, MovimientoStock, Auditoria', belongsToMany: 'Producto, Cupon' } }
+    TallasUsuario: { usuario_id: 'id:usuario', tipo: 'enum:talla_anillo,longitud_cm', valor: integer }
+    MetodosPago: { usuario_id: 'id:usuario', tipo: 'enum:tarjeta,paypal,bizum,apple_pay,google_pay', marca: string, ultimos4: 'string:4', caducidad: string, token_pasarela: string, predeterminado: boolean }
+    Categoria: { nombre: string, relationships: { hasMany: 'Producto, GuiaMedidas' } }
+    Producto: { categoria_id: 'id:categoria', sku: string, nombre: string, descripcion: text, material: string, precio: double, slug: string, es_personalizado: boolean, permite_grabado: boolean, modelo_3d_url: string, modelo_3d_nombre: string, modelo_3d_tamano_mb: double, validado_ar: boolean, activo: boolean, relationships: { hasMany: 'ProductoImagen, ProductoVariante', belongsToMany: 'Metal, Piedra, Usuario' } }
+    ProductoImagen: { producto_id: 'id:producto', url: string, orden: integer }
+    ProductoVariante: { producto_id: 'id:producto', tipo: 'enum:talla_anillo,longitud_cm', valor: string, stock: integer, sku: string, relationships: { hasMany: MovimientoStock } }
+    GuiaMedidas: { categoria_id: 'id:categoria', medida: string, descripcion: text }
+    Metal: { nombre: string, color_hex: string, textura_url: string, relationships: { belongsToMany: Producto } }
+    Piedra: { nombre: string, color_hex: string, textura_url: string, relationships: { belongsToMany: Producto } }
+    ProductoMetal: { producto_id: 'id:producto', metal_id: 'id:metal' }
+    ProductoPiedra: { producto_id: 'id:producto', piedra_id: 'id:piedra', sobreprecio: 'decimal:8,2' }
+    Favorito: { usuario_id: 'id:usuario', producto_id: 'id:producto', fecha: timestamp }
+    Personalizacion: { usuario_id: 'id:usuario', producto_id: 'id:producto', metal_id: 'id:metal', piedra_id: 'id:piedra', texto_grabado: 'string:12', precio_estimado: 'decimal:8,2' }
+    Carrito: { usuario_id: 'id:usuario', cupon_id: 'id:cupon nullable', relationships: { hasMany: CarritoItem } }
+    CarritoItem: { carrito_id: 'id:carrito', producto_id: 'id:producto', variante_id: 'id:producto_variante', personalizacion_id: 'id:personalizacion nullable', cantidad: integer, precio_unitario: 'decimal:8,2' }
+    Cupon: { codigo: string, tipo: string, valor: 'decimal:8,2', caducidad: timestamp, usos_maximos: integer, activo: boolean, relationships: { belongsToMany: Usuario } }
+    CuponUsuario: { cupon_id: 'id:cupon', usuario_id: 'id:usuario', usado: boolean }
+    Tienda: { nombre: string, direccion: string, codigo_postal: string, ciudad: string, telefono: string, horario_recogida: string, latitud: 'decimal:10,7', longitud: 'decimal:10,7' }
+    Pedido: { numero: string, usuario_id: 'id:usuario', creado_por_id: 'id:usuario nullable', cupon_id: 'id:cupon nullable', tienda_recogida_id: 'id:tienda nullable', canal: 'enum:web,tienda,app', envio_destinatario: string, envio_calle: string, envio_cp: 'string:5', envio_ciudad: string, envio_provincia: string, subtotal: 'decimal:8,2', envio: 'decimal:8,2', descuento: 'decimal:8,2', total: 'decimal:8,2', estado: 'enum:pendiente,pagado,enviado,entregado,cancelado', entrega_estimada: 'timestamp nullable', fecha: timestamp, relationships: { hasMany: 'PedidoItem, Pago, Envio' } }
+    PedidoItem: { pedido_id: 'id:pedido', producto_id: 'id:producto', variante_id: 'id:producto_variante', personalizacion_id: 'id:personalizacion nullable', cantidad: integer, precio: 'decimal:8,2', relationships: { hasMany: Reparacion } }
+    Pago: { pedido_id: 'id:pedido', metodo_pago_id: 'id:metodos_pago', metodo: string, referencia_pasarela: string, estado: string }
+    Envio: { pedido_id: 'id:pedido', transportista: string, numero_seguimiento: string, seguro_valor: 'decimal:8,2', fecha_envio: timestamp }
+    Reparacion: { numero: string, usuario_id: 'id:usuario', pedido_item_id: 'id:pedido_item nullable', tipo_problema: string, descripcion: text, estado: 'enum:recibida,en_revision,presupuestada,en_reparacion,completada,entregada', coste_estimado: 'decimal:8,2', notas_tecnicas: 'text nullable', fecha_presupuesto: 'timestamp nullable', fecha: timestamp, relationships: { hasMany: 'ReparacionFoto, Conversacion' } }
+    ReparacionFoto: { reparacion_id: 'id:reparacion', url: string }
+    Conversacion: { usuario_id: 'id:usuario', reparacion_id: 'id:reparacion nullable', estado: string, relationships: { hasMany: Mensaje } }
+    Mensaje: { conversacion_id: 'id:conversacion', emisor: string, tipo: 'enum:texto,imagen,sistema', texto: text, imagen_url: 'string nullable', fecha: timestamp, leido: boolean }
+    Notificacion: { usuario_id: 'id:usuario', tipo: string, texto: text, leida: boolean, fecha: timestamp }
+    PlantillaAviso: { evento: string, canal: string, texto: text, activa: boolean }
+    Configuracion: { clave: string, grupo: string, valor: text }
+    Auditoria: { usuario_id: 'id:usuario', accion: string, tabla: string, registro_id: integer, fecha: timestamp }
+    MovimientoStock: { variante_id: 'id:producto_variante', usuario_id: 'id:usuario', cantidad: integer, motivo: string, fecha: timestamp }

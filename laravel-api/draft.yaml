@@ -1,0 +1,312 @@
+models:
+  # ==========================================
+  # 1. MÓDULO DE UBICACIÓN
+  # ==========================================
+  ComunidadAutonoma:
+    nombre: string
+    relationships:
+      hasMany: Provincia
+
+  Provincia:
+    nombre: string
+    comunidad_autonoma_id: id:comunidad_autonoma
+    relationships:
+      hasMany: Ciudad
+
+  Ciudad:
+    nombre: string
+    provincia_id: id:provincia
+    relationships:
+      hasMany: Direccion
+
+  Direccion:
+    ciudad_id: id:ciudad
+    usuario_id: id:usuario
+    etiqueta: string
+    destinatario: string
+    calle: string
+    n_piso: string
+    cp: string:5
+    tlf: string:9
+    predeterminado: boolean
+
+  # ==========================================
+  # 2. MÓDULO DE USUARIOS Y MÉTODOS DE PAGO
+  # ==========================================
+  Usuario:
+    rol: enum:Cliente,Administrador
+    nombre_completo: string
+    email: string
+    password_hash: string
+    tlf: string
+    avatar_url: string
+    proveedor_auth: string
+    acepta_terminos: boolean
+    f_registro: timestamp
+    eliminado_en: timestamp nullable
+    activo: boolean
+    relationships:
+      hasMany: TallasUsuario, MetodosPago, Direccion, Personalizacion, Carrito, Pedido, Reparacion, Conversacion, Notificacion, MovimientoStock, Auditoria
+      belongsToMany: Producto, Cupon
+
+  TallasUsuario:
+    usuario_id: id:usuario
+    tipo: enum:talla_anillo,longitud_cm
+    valor: integer
+
+  MetodosPago:
+    usuario_id: id:usuario
+    tipo: enum:tarjeta,paypal,bizum,apple_pay,google_pay
+    marca: string
+    ultimos4: string:4
+    caducidad: string
+    token_pasarela: string
+    predeterminado: boolean
+
+  # ==========================================
+  # 3. MÓDULO DE CATÁLOGO Y PRODUCTOS
+  # ==========================================
+  Categoria:
+    nombre: string
+    relationships:
+      hasMany: Producto, GuiaMedidas
+
+  Producto:
+    categoria_id: id:categoria
+    sku: string
+    nombre: string
+    descripcion: text
+    material: string
+    precio: double
+    slug: string
+    es_personalizado: boolean
+    permite_grabado: boolean
+    modelo_3d_url: string
+    modelo_3d_nombre: string
+    modelo_3d_tamano_mb: double
+    validado_ar: boolean
+    activo: boolean
+    relationships:
+      hasMany: ProductoImagen, ProductoVariante
+      belongsToMany: Metal, Piedra, Usuario
+
+  ProductoImagen:
+    producto_id: id:producto
+    url: string
+    orden: integer
+
+  ProductoVariante:
+    producto_id: id:producto
+    tipo: enum:talla_anillo,longitud_cm
+    valor: string
+    stock: integer
+    sku: string
+    relationships:
+      hasMany: MovimientoStock
+
+  GuiaMedidas:
+    categoria_id: id:categoria
+    medida: string
+    descripcion: text
+
+  Metal:
+    nombre: string
+    color_hex: string
+    textura_url: string
+    relationships:
+      belongsToMany: Producto
+
+  Piedra:
+    nombre: string
+    color_hex: string
+    textura_url: string
+    relationships:
+      belongsToMany: Producto
+
+  ProductoMetal:
+    producto_id: id:producto
+    metal_id: id:metal
+
+  ProductoPiedra:
+    producto_id: id:producto
+    piedra_id: id:piedra
+    sobreprecio: decimal:8,2
+
+  Favorito:
+    usuario_id: id:usuario
+    producto_id: id:producto
+    fecha: timestamp
+
+  # ==========================================
+  # 4. MÓDULO DE PERSONALIZACIÓN Y CARRITO
+  # ==========================================
+  Personalizacion:
+    usuario_id: id:usuario
+    producto_id: id:producto
+    metal_id: id:metal
+    piedra_id: id:piedra
+    texto_grabado: string:12
+    precio_estimado: decimal:8,2
+
+  Carrito:
+    usuario_id: id:usuario
+    cupon_id: id:cupon nullable
+    relationships:
+      hasMany: CarritoItem
+
+  CarritoItem:
+    carrito_id: id:carrito
+    producto_id: id:producto
+    variante_id: id:producto_variante
+    personalizacion_id: id:personalizacion nullable
+    cantidad: integer
+    precio_unitario: decimal:8,2
+
+  # ==========================================
+  # 5. MÓDULO DE CUPONES Y TIENDAS
+  # ==========================================
+  Cupon:
+    codigo: string
+    tipo: string
+    valor: decimal:8,2
+    caducidad: timestamp
+    usos_maximos: integer
+    activo: boolean
+    relationships:
+      belongsToMany: Usuario
+
+  CuponUsuario:
+    cupon_id: id:cupon
+    usuario_id: id:usuario
+    usado: boolean
+
+  Tienda:
+    nombre: string
+    direccion: string
+    codigo_postal: string
+    ciudad: string
+    telefono: string
+    horario_recogida: string
+    latitud: decimal:10,7
+    longitud: decimal:10,7
+
+  # ==========================================
+  # 6. MÓDULO DE PEDIDOS Y PAGOS
+  # ==========================================
+  Pedido:
+    numero: string
+    usuario_id: id:usuario
+    creado_por_id: id:usuario nullable
+    cupon_id: id:cupon nullable
+    tienda_recogida_id: id:tienda nullable
+    canal: enum:web,tienda,app
+    envio_destinatario: string
+    envio_calle: string
+    envio_cp: string:5
+    envio_ciudad: string
+    envio_provincia: string
+    subtotal: decimal:8,2
+    envio: decimal:8,2
+    descuento: decimal:8,2
+    total: decimal:8,2
+    estado: enum:pendiente,pagado,enviado,entregado,cancelado
+    entrega_estimada: timestamp nullable
+    fecha: timestamp
+    relationships:
+      hasMany: PedidoItem, Pago, Envio
+
+  PedidoItem:
+    pedido_id: id:pedido
+    producto_id: id:producto
+    variante_id: id:producto_variante
+    personalizacion_id: id:personalizacion nullable
+    cantidad: integer
+    precio: decimal:8,2
+    relationships:
+      hasMany: Reparacion
+
+  Pago:
+    pedido_id: id:pedido
+    metodo_pago_id: id:metodos_pago
+    metodo: string
+    referencia_pasarela: string
+    estado: string
+
+  Envio:
+    pedido_id: id:pedido
+    transportista: string
+    numero_seguimiento: string
+    seguro_valor: decimal:8,2
+    fecha_envio: timestamp
+
+  # ==========================================
+  # 7. MÓDULO DE REPARACIONES Y SOPORTE
+  # ==========================================
+  Reparacion:
+    numero: string
+    usuario_id: id:usuario
+    pedido_item_id: id:pedido_item nullable
+    tipo_problema: string
+    descripcion: text
+    estado: enum:recibida,en_revision,presupuestada,en_reparacion,completada,entregada
+    coste_estimado: decimal:8,2
+    notas_tecnicas: text nullable
+    fecha_presupuesto: timestamp nullable
+    fecha: timestamp
+    relationships:
+      hasMany: ReparacionFoto, Conversacion
+
+  ReparacionFoto:
+    reparacion_id: id:reparacion
+    url: string
+
+  Conversacion:
+    usuario_id: id:usuario
+    reparacion_id: id:reparacion nullable
+    estado: string
+    relationships:
+      hasMany: Mensaje
+
+  Mensaje:
+    conversacion_id: id:conversacion
+    emisor: string
+    tipo: enum:texto,imagen,sistema
+    texto: text
+    imagen_url: string nullable
+    fecha: timestamp
+    leido: boolean
+
+  Notificacion:
+    usuario_id: id:usuario
+    tipo: string
+    texto: text
+    leida: boolean
+    fecha: timestamp
+
+  PlantillaAviso:
+    evento: string
+    canal: string
+    texto: text
+    activa: boolean
+
+  # ==========================================
+  # 8. MÓDULO DE SISTEMA, AUDITORÍA E INVENTARIO
+  # ==========================================
+  Configuracion:
+    clave: string
+    grupo: string
+    valor: text
+
+  Auditoria:
+    usuario_id: id:usuario
+    accion: string
+    tabla: string
+    registro_id: integer
+    fecha: timestamp
+
+  MovimientoStock:
+    variante_id: id:producto_variante
+    usuario_id: id:usuario
+    cantidad: integer
+    motivo: string
+    fecha: timestamp
